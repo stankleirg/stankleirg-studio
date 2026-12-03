@@ -1,0 +1,44 @@
+STANKLEIRG STUDIO — PANGGILAN DARI DAPUR
+Draft narasi/dialog untuk review. Fiksi orisinal. Target sekitar 40 detik.
+VO BELUM PERLU DIGENERATE sebelum preview dan timing disetujui.
+
+00:00–00:03.7
+Ibu menelepon. Ibu juga ada di dapur.
+
+00:03.7–00:07.6 — Narator
+Malam itu, Alya mendengar ibu bersenandung di dapur.
+
+00:07.6–00:10.8 — Narator
+Lalu, ponselnya berdering.
+
+00:10.8–00:14.7 — Ibu, di telepon
+Nak, jemput Ibu di terminal, ya.
+
+00:14.7–00:18.7 — Alya
+Lho… bukannya Ibu lagi masak di dapur?
+
+00:18.7–00:22.1 — Narator
+Bunyi sendok itu mendadak berhenti.
+
+00:22.1–00:26.7 — Ibu, di telepon
+Alya… Ibu belum pulang dari tadi pagi.
+
+00:26.7–00:30.8 — Narator
+Dari dapur, suara yang sama memanggil namanya.
+
+00:30.8–00:34.4 — Suara dari dapur
+Alya… nasinya sudah matang.
+
+00:34.4–00:37.5 — Ibu, di telepon
+Jangan jawab dia.
+
+00:37.5–00:40 — Narator
+Lalu… gagang pintu di belakang Alya bergerak.
+
+CATATAN
+Narator pelan tetapi tidak bertele-tele. Ibu di telepon terdengar wajar pada
+awal, lalu khawatir. Suara dapur tenang, datar, tidak berteriak. Alya awalnya
+bingung, lalu takut. Bisa memakai satu narator untuk semua dialog; multisuara
+opsional. Jeda dan timing di atas masih tentatif sampai VO asli tersedia.
+Efek preview belum mencakup senandung; bunyi dapur, ringtone, drone, dan
+gagang pintu adalah efek sementara. Belum ada VO atau backsound final.

@@ -1,0 +1,29 @@
+{
+  "name": "stankleirg-studio-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Animasi 2D orisinal Stankleirg Studio — Panggilan dari Dapur",
+  "scripts": {
+    "studio": "remotion studio src/index.tsx",
+    "check": "tsc --noEmit",
+    "render:preview": "node scripts/render.mjs preview",
+    "render:final": "node scripts/render.mjs final",
+    "still": "node scripts/render.mjs still",
+    "render:native": "node scripts/render-native.mjs",
+    "still:native": "node scripts/render-native.mjs --stills"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.548",
+    "sharp": "0.34.5"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "@types/react-dom": "19.0.0",
+    "typescript": "5.8.3"
+  }
+}

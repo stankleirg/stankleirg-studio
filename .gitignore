@@ -1,0 +1,9 @@
+node_modules/
+work/
+outputs/*.mp4
+outputs/*.png
+outputs/*.zip
+public/vo.wav
+public/vo.mp3
+public/music.mp3
+.DS_Store
