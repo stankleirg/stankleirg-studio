@@ -7,9 +7,9 @@
   },
   {
     "id": "002-atap-kontrakan",
-    "title": "Siapa yang Berjalan di Atap Kontrakan?",
-    "status": "planned",
-    "template": null
+    "title": "Langkah di Atap Kontrakan",
+    "status": "ready",
+    "template": "roof-steps"
   },
   {
     "id": "003-kamar-kos-kosong",

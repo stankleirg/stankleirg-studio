@@ -5,7 +5,7 @@ export type Cue = {
 export type Episode = {
  id:string; compositionId:string; title:string; titleLines:string[]; template:string;
  scriptVersion:string; lockedOn:string; fps:number; width:number; height:number;
- durationInFrames:number; assets:{background:string;character:string;logo:string;sound:string};
+ durationInFrames:number; assets:{background:string;character:string;logo?:string;sound:string};
  effects:Record<string,number>; stillFrames:number[]; cues:Cue[];
 };
 export type VoiceClip = {file:string; startFrame:number; durationInFrames:number};

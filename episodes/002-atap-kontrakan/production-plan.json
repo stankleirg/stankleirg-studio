@@ -1,0 +1,34 @@
+{
+  "title": "Langkah di Atap Kontrakan",
+  "pillar": "Cerita fiksi misteri / horor keseharian Indonesia",
+  "status": "animation-in-production",
+  "source": "public/episodes/002-atap-kontrakan/audio/vo-source.wav",
+  "sourceDurationSeconds": 29.77,
+  "audioCheck": {
+    "peakDbfs": -1.6211,
+    "clippedSamples": 0
+  },
+  "transcriptionNote": "Local ASR confirms story sequence approximately; spelling and cut points require review. Speaker identity and acting quality not evaluated by ASR.",
+  "targetVideoSeconds": 34.5,
+  "timingStatus": "VO retains original timeline; sound-only door knock ending from 29.77s.",
+  "speakers": [
+    {
+      "id": 1,
+      "role": "Penghuni / narator",
+      "voice": "Enzo (user selection)"
+    },
+    {
+      "id": 2,
+      "role": "Ibu kontrakan",
+      "voice": "User-selected female voice; name unconfirmed"
+    }
+  ],
+  "visualBeats": [
+    "Menatap plafon kamar",
+    "Pindah dari kamar ke dapur; langkah mengikuti",
+    "Close-up telepon dan reaksi",
+    "Langkah berhenti; pintu belakang",
+    "Ketukan pintu, tahan gambar lalu gelap"
+  ],
+  "branding": "No logo or brand watermark in any video. Fiction disclosure in caption."
+}

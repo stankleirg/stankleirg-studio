@@ -7,6 +7,7 @@ import path from 'node:path';
 import {loadEpisode} from './episodes.mjs';
 
 const episode=loadEpisode(process.argv.slice(2).find(arg=>!arg.startsWith('--')));
+if(episode.template==='roof-steps'){await import('./render-roof-native.mjs');process.exit(0);}
 const outputDir=path.join('outputs',episode.id);
 mkdirSync(outputDir,{recursive:true});
 const cues=episode.cues.map(c=>({...c,from:c.startFrame/episode.fps,to:c.endFrame/episode.fps}));
@@ -17,7 +18,6 @@ const [bg,sprite]=await Promise.all([
 ]);
 const bgUri='data:image/png;base64,'+bg.toString('base64');
 const spriteUri='data:image/png;base64,'+sprite.toString('base64');
-const logoUri='data:image/png;base64,'+readFileSync(path.join('public',episode.assets.logo)).toString('base64');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const lerp=(t,a,b,x,y)=>x+(y-x)*Math.max(0,Math.min(1,(t-a)/(b-a)));
 const text=(s,x,y,size,color='#fff4e3',anchor='middle',weight=700)=>`<text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}" font-family="Arial, sans-serif" font-size="${size}" font-weight="${weight}">${esc(s)}</text>`;
@@ -59,7 +59,6 @@ function frame(t){
  return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 1080 1920">
  <defs><clipPath id="spriteClip"><rect width="760" height="760"/></clipPath><linearGradient id="phone" x2="1" y2="1"><stop stop-color="#284650"/><stop offset="1" stop-color="#0e1d26"/></linearGradient><radialGradient id="vignette"><stop offset=".3" stop-color="#031019" stop-opacity="0"/><stop offset="1" stop-color="#031019" stop-opacity=".6"/></radialGradient><filter id="soft"><feGaussianBlur stdDeviation="12"/></filter><linearGradient id="caption"><stop stop-color="#09181b" stop-opacity="0"/><stop offset=".12" stop-color="#09181b" stop-opacity=".92"/><stop offset=".88" stop-color="#09181b" stop-opacity=".92"/><stop offset="1" stop-color="#09181b" stop-opacity="0"/></linearGradient></defs>
  <rect width="1080" height="1920" fill="#102027"/><g opacity="${lerp(t,effects.fadeStart,effects.fadeEnd,1,0)}">${scene}<rect width="1080" height="1920" fill="url(#vignette)"/>
- <svg x="75" y="55" width="220" height="165" viewBox="330 80 1050 790" overflow="hidden" opacity="0.7"><image href="${logoUri}" width="1697" height="927"/></svg>
  ${text('PREVIEW · TANPA VO',1000,110,19,'#bdccc7','end')}
  ${t<cues[0].to?`<g opacity="${lerp(t,0,.4,0,1)}">${text(episode.titleLines[0],75,350,83,'#fff4e3','start')}${text(episode.titleLines[1],75,445,83,'#e6b575','start')}</g>`:''}
  <g opacity="${opacity}"><rect x="65" y="${capY-65}" width="950" height="${lines.length*64+65}" fill="url(#caption)"/>

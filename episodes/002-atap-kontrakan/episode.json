@@ -1,0 +1,167 @@
+{
+  "id": "002-atap-kontrakan",
+  "compositionId": "Episode002",
+  "title": "Langkah di Atap Kontrakan",
+  "titleLines": [
+    "LANGKAH DI ATAP",
+    "KONTRAKAN"
+  ],
+  "template": "roof-steps",
+  "scriptVersion": "1.0",
+  "lockedOn": "2026-12-03",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 1035,
+  "assets": {
+    "background": "episodes/002-atap-kontrakan/background.png",
+    "character": "characters/raka/sprites.png",
+    "sound": "episodes/002-atap-kontrakan/sound-design.wav"
+  },
+  "effects": {
+    "fadeStart": 972,
+    "fadeEnd": 1026
+  },
+  "stillFrames": [
+    30,
+    120,
+    360,
+    555,
+    690,
+    930
+  ],
+  "cues": [
+    {
+      "id": "01",
+      "startFrame": 0,
+      "endFrame": 81,
+      "voice": "Ada yang jalan di atap kontrakan gue.",
+      "text": "Ada yang jalan di atap\nkontrakan gue.",
+      "speaker": "NARATOR",
+      "shot": "wide",
+      "expression": "worried",
+      "direction": "Follow original user VO; retain natural speaking rate."
+    },
+    {
+      "id": "02",
+      "startFrame": 81,
+      "endFrame": 186,
+      "voice": "Tiap gue pindah kamar… langkahnya ikut.",
+      "text": "Tiap gue pindah kamar…\nlangkahnya ikut.",
+      "speaker": "NARATOR",
+      "shot": "room",
+      "expression": "worried",
+      "direction": "Follow original user VO; retain natural speaking rate."
+    },
+    {
+      "id": "03",
+      "startFrame": 186,
+      "endFrame": 285,
+      "voice": "Awalnya, gue kira kucing.",
+      "text": "Awalnya, gue kira kucing.",
+      "speaker": "NARATOR",
+      "shot": "wide",
+      "expression": "worried",
+      "direction": "Follow original user VO; retain natural speaking rate."
+    },
+    {
+      "id": "04",
+      "startFrame": 285,
+      "endFrame": 336,
+      "voice": "Gue pindah ke dapur.",
+      "text": "Gue pindah ke dapur.",
+      "speaker": "NARATOR",
+      "shot": "wide",
+      "expression": "worried",
+      "direction": "Follow original user VO; retain natural speaking rate."
+    },
+    {
+      "id": "05",
+      "startFrame": 336,
+      "endFrame": 453,
+      "voice": "Langkah itu berhenti tepat di atas kepala gue.",
+      "text": "Langkah itu berhenti tepat\ndi atas kepala gue.",
+      "speaker": "NARATOR",
+      "shot": "close",
+      "expression": "worried",
+      "direction": "Follow original user VO; retain natural speaking rate."
+    },
+    {
+      "id": "06",
+      "startFrame": 453,
+      "endFrame": 522,
+      "voice": "Gue telepon ibu kontrakan.",
+      "text": "Gue telepon ibu kontrakan.",
+      "speaker": "NARATOR",
+      "shot": "phone",
+      "expression": "worried",
+      "direction": "Follow original user VO; retain natural speaking rate."
+    },
+    {
+      "id": "07",
+      "startFrame": 522,
+      "endFrame": 567,
+      "voice": "“Kamu di dapur?”",
+      "text": "“Kamu di dapur?”",
+      "speaker": "IBU KONTRAKAN · TELEPON",
+      "shot": "phone",
+      "expression": "worried",
+      "direction": "Follow original user VO; retain natural speaking rate."
+    },
+    {
+      "id": "08",
+      "startFrame": 567,
+      "endFrame": 624,
+      "voice": "“Jangan buka pintu belakang.”",
+      "text": "“Jangan buka pintu belakang.”",
+      "speaker": "IBU KONTRAKAN · TELEPON",
+      "shot": "phone",
+      "expression": "worried",
+      "direction": "Follow original user VO; retain natural speaking rate."
+    },
+    {
+      "id": "09",
+      "startFrame": 624,
+      "endFrame": 678,
+      "voice": "Belum sempat gue tanya kenapa…",
+      "text": "Belum sempat gue tanya kenapa…",
+      "speaker": "NARATOR",
+      "shot": "close",
+      "expression": "worried",
+      "direction": "Follow original user VO; retain natural speaking rate."
+    },
+    {
+      "id": "10",
+      "startFrame": 678,
+      "endFrame": 753,
+      "voice": "langkah di atap mendadak berhenti.",
+      "text": "langkah di atap\nmendadak berhenti.",
+      "speaker": "NARATOR",
+      "shot": "close",
+      "expression": "worried",
+      "direction": "Follow original user VO; retain natural speaking rate."
+    },
+    {
+      "id": "11",
+      "startFrame": 753,
+      "endFrame": 843,
+      "voice": "Lalu, dari balik pintu belakang…",
+      "text": "Lalu, dari balik\npintu belakang…",
+      "speaker": "NARATOR",
+      "shot": "door",
+      "expression": "worried",
+      "direction": "Follow original user VO; retain natural speaking rate."
+    },
+    {
+      "id": "12",
+      "startFrame": 843,
+      "endFrame": 1035,
+      "voice": "ada yang mengetuk.",
+      "text": "ada yang mengetuk.",
+      "speaker": "NARATOR",
+      "shot": "door",
+      "expression": "worried",
+      "direction": "Follow original user VO; retain natural speaking rate."
+    }
+  ]
+}

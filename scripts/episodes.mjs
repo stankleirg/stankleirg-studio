@@ -8,7 +8,7 @@ export function loadEpisode(id=DEFAULT_EPISODE){
  if(item.status!=='ready')throw Error(`Episode ${id} masih ${item.status}; belum punya adegan siap render.`);
  const ep=JSON.parse(readFileSync(path.join('episodes',id,'episode.json'),'utf8'));
  if(ep.id!==id)throw Error('ID episode tidak cocok dengan registry.');
- if(ep.template!=='kitchen-call')throw Error('Template episode belum diimplementasikan.');
+ if(!['kitchen-call','roof-steps'].includes(ep.template))throw Error('Template episode belum diimplementasikan.');
  if(!Number.isInteger(ep.fps)||ep.fps<=0||!Number.isInteger(ep.durationInFrames)||ep.durationInFrames<=0)throw Error('FPS/durasi harus integer positif.');
  if(ep.width!==1080||ep.height!==1920)throw Error('Template kitchen-call memakai koordinat 1080 × 1920.');
  const seen=new Set();let end=0;

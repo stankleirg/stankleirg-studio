@@ -75,7 +75,6 @@ export const KitchenCall:React.FC<EpisodeProps> = ({episode,showCaptions,showDra
       {roomOnly&&<div style={{position:'absolute',inset:0,background:'linear-gradient(90deg,#07191b66,transparent 70%)'}}/>}
     </AbsoluteFill>}
     <AbsoluteFill style={{background:'radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(3,12,17,.66) 100%)',pointerEvents:'none'}}/>
-    <svg style={{position:'absolute',left:75,top:55,opacity:.7}} width="220" height="165" viewBox="330 80 1050 790" overflow="hidden"><image href={staticFile(episode.assets.logo)} width="1697" height="927"/></svg>
     {showDraftLabel&&<div style={{position:'absolute',right:75,top:91,fontSize:19,color:'#bdccc7'}}>{voFile||voiceClips.length?'PREVIEW':'PREVIEW · TANPA VO'}</div>}
     {t<cues[0].to&&<div style={{position:'absolute',top:280,left:75,right:90,fontSize:80,fontWeight:800,lineHeight:1.07,letterSpacing:-2,textShadow:'0 5px 25px #0009',opacity:lerp(t,0,.4,0,1)}}>{episode.titleLines[0]}<br/><span style={{color:'#e6b575'}}>{episode.titleLines[1]}</span></div>}
     {showCaptions&&cue&&<div style={{position:'absolute',bottom:270,left:82,right:100,textAlign:'center',opacity:Math.min(lerp(local,0,.13,0,1),lerp(t,cue.to-.12,cue.to,1,0)),transform:`translateY(${lerp(local,0,.18,10,0)}px)`}}>

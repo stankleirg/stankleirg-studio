@@ -5,7 +5,7 @@ on:
       episode:
         description: 'ID episode ready (lihat episodes/index.json)'
         required: true
-        default: '001-panggilan-dari-dapur'
+        default: '002-atap-kontrakan'
         type: string
       mode:
         description: 'Preview 720p, final 1080p (perlu VO), atau frame gambar'
@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      EPISODE: ${{ inputs.episode || '001-panggilan-dari-dapur' }}
+      EPISODE: ${{ inputs.episode || '002-atap-kontrakan' }}
       RENDER_MODE: ${{ inputs.mode || 'preview' }}
     steps:
       - uses: actions/checkout@v4
@@ -44,7 +44,7 @@ jobs:
       - if: env.RENDER_MODE != 'still'
         run: node scripts/render.mjs "$RENDER_MODE" "$EPISODE"
       - name: Render voiced master on push
-        if: github.event_name == 'push' && hashFiles(format('public/episodes/{0}/audio/vo-01.wav', env.EPISODE)) != ''
+        if: github.event_name == 'push' && (hashFiles(format('public/episodes/{0}/audio/vo-01.wav', env.EPISODE)) != '' || hashFiles(format('public/episodes/{0}/audio/vo.wav', env.EPISODE)) != '')
         run: node scripts/render.mjs final "$EPISODE"
       - uses: actions/upload-artifact@v4
         with:

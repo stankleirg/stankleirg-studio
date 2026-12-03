@@ -1,7 +1,7 @@
 # Stankleirg Studio
 
-Satu repository untuk produksi animasi 2D multi-episode. Logo dan karakter
-bisa dipakai ulang; cerita, timing, dan aset khusus dipisahkan per episode.
+Satu repository untuk produksi animasi 2D multi-episode. Karakter bisa dipakai ulang; cerita, timing, dan aset khusus dipisahkan per episode.
+Semua video dirender tanpa logo atau watermark brand, sesuai preferensi pengguna.
 
 ## Isi proyek
 
@@ -13,10 +13,10 @@ episodes/
     vo-clean.txt                     # teks untuk generator VO
     script-lock.txt                  # timing 11 segmen, lock v1.0
     subtitles.srt
-  002-atap-kontrakan/brief.md         # rencana, belum siap render
+  002-atap-kontrakan/                # cerita atap, VO cowok/cewek, 34,5 detik
   003-kamar-kos-kosong/brief.md        # rencana, belum siap render
 public/
-  branding/                          # logo lengkap transparan, opacity 70% di video
+  branding/                          # arsip aset logo; tidak ditampilkan dalam video
   characters/alya/                   # sprite dan konsep bersama
   episodes/001-panggilan-dari-dapur/  # background, sound design khusus
 src/templates/                       # implementasi adegan yang bisa dipakai ulang
@@ -25,18 +25,17 @@ outputs/                             # hasil lokal; tidak diunggah lewat Git
 ```
 
 Episode `ready` berarti adegan siap untuk preview, bukan VO final sudah siap.
-Episode 002 dan 003 masih rencana dan ditolak renderer agar tidak menghasilkan
-video yang salah atau placeholder. Template yang tersedia saat ini kitchen-call;
-cerita dengan lokasi/aksi berbeda perlu template baru atau pengembangan adegan.
+Episode 001 dan 002 siap render. Episode 003 masih rencana dan ditolak renderer.
+Template tersedia: kitchen-call dan roof-steps.
 
 ## Render di GitHub
 
 Buka **Actions → Render Stankleirg Studio → Run workflow**.
 
-- `episode`: isi `001-panggilan-dari-dapur`; episode baru tersedia setelah siap.
+- `episode`: isi `002-atap-kontrakan` atau `001-panggilan-dari-dapur`.
 - `mode`: `preview`, `final`, atau `still`.
 - Download artifact `stankleirg-<episode>-<mode>` setelah run sukses.
-- Push perubahan kode/aset ke main mengetes preview episode 001 otomatis.
+- Push perubahan kode/aset ke main mengetes preview dan master episode 002 otomatis.
 
 Preview: 720 × 1280. Final: 1080 × 1920. Pilot: 40 detik, 30 fps.
 Final ditolak jika VO belum ada; tidak berpura-pura menghasilkan video final.
@@ -60,8 +59,8 @@ npm run still:native -- 001-panggilan-dari-dapur
 npm run render:native -- 001-panggilan-dari-dapur
 ```
 
-Renderer native menghasilkan preview tanpa VO dan hanya mendukung template
-kitchen-call. Menggunakan FFmpeg bundle Remotion di Mac arm64 atau FFmpeg di PATH
+Renderer native kitchen-call menghasilkan preview tanpa VO.
+Renderer native roof-steps menghasilkan master 1080p dengan VO dan SFX, memakai scene yang sama dengan Remotion. Menggunakan FFmpeg bundle Remotion di Mac arm64 atau FFmpeg di PATH
 pada platform lain. Framing/shading bisa sedikit berbeda dari Remotion.
 
 ## Langkah VO untuk pilot
@@ -101,8 +100,7 @@ tidak otomatis tersedia di GitHub. Repository ini public.
 6. `npm run script:export -- <id>` membuat teks VO, timing, dan SRT dari JSON yang sama.
 
 Aset Alya, background, dan cutout logo dibuat melalui Imagegen bawaan berdasarkan
-konsep yang disetujui. Logo hanya ditampilkan beserta wordmark bawaannya; tidak ada
-teks brand tambahan. Sound design sementara disintesis lokal, tanpa sampel pihak
+konsep yang disetujui. Aset logo disimpan sebagai arsip dan tidak ditampilkan dalam video. Sound design sementara disintesis lokal, tanpa sampel pihak
 ketiga. Efek senandung belum termasuk; dibahas pada tahap audio final.
 
 ## VO pilot terpasang
@@ -119,3 +117,23 @@ Pilihan mode final manual juga tersedia.
 `scripts/prepare-voice.mjs` membuat ulang clip dari sumber yang sama; batas
 ini khusus rekaman tersebut, bukan pemotong otomatis untuk VO lain.
 `scripts/mix-audio.py` membuat campuran review 40 detik dan laporan level/slot.
+
+## Episode 002: Langkah di Atap Kontrakan
+
+Cerita fiksi horor keseharian, 34,5 detik / 30 fps / 1080 × 1920.
+VO dua pembicara dari pengguna, 29,77 detik, kecepatan asli dipertahankan.
+Ending memberi ruang untuk tiga ketukan pintu dan fade-out. Tanpa logo.
+Keterangan fiksi dicantumkan di caption platform.
+
+```sh
+npm run check
+npm run render:final -- 002-atap-kontrakan
+# Alternatif lokal Mac tanpa Chromium:
+python3 scripts/mix-audio.py 002-atap-kontrakan
+npm run render:native -- 002-atap-kontrakan
+```
+
+Aset background dan sprite Raka dibuat melalui Imagegen bawaan, spesifikasi di
+`episodes/002-atap-kontrakan/asset-prompts.txt`. SFX orisinal disintesis oleh
+`scripts/make-roof-sound.py`. File VO yang dipakai renderer disertakan khusus;
+rekaman sumber mentah tetap lokal.
