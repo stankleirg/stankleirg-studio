@@ -12,7 +12,7 @@ export function roofScene(t,episode,assets,width=1080,height=1920){
  let scale=ceiling?1.58:doorOnly?ramp(t,25,33,1.55,1.78):t>=10?1.1:1.02;
  // Camera looks upward for the footsteps, then moves toward the kitchen and door.
  const cameraX=ceiling?-210:doorOnly?-350:t>=10?-50:-10;
- const cameraY=ceiling?60:doorOnly?-540:t>=10?-80:0;
+ const cameraY=ceiling?-20:doorOnly?-540:t>=10?-80:0;
  const shake=ending?Math.sin(t*38)*Math.max(0,...[30.1,30.8,31.6].map(k=>t>=k&&t<k+.14?5*(1-(t-k)/.14):0)):0;
  const pose=phone?1:t>=21?2:0;
  const breath=Math.sin(t*2)*3;
