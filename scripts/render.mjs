@@ -1,8 +1,9 @@
 import {bundle} from '@remotion/bundler';
-import {selectComposition,renderMedia,renderStill,getVideoMetadata} from '@remotion/renderer';
+import {selectComposition,renderMedia,renderStill} from '@remotion/renderer';
 import {existsSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
 import {loadEpisode} from './episodes.mjs';
+import {audioDuration} from './audio-metadata.mjs';
 import {syncEpisodes} from './sync-episodes.mjs';
 syncEpisodes();
 const mode=process.argv[2]??'preview';
@@ -18,12 +19,12 @@ if(clipCount>0&&clipCount!==episode.cues.length)throw Error(`VO parsial: ${clipC
 const voFile=clipCount?null:pick('vo');
 if(mode==='final'&&!voFile&&!clipCount)throw Error(`VO final belum ada di public/${audioDir}. Generate VO dan kirim ke chat untuk penyelarasan.`);
 for(const clip of voiceClips.filter(c=>c.file)){
- const metadata=await getVideoMetadata(path.resolve('public',clip.file));
- if(metadata.durationInSeconds>clip.durationInFrames/episode.fps+.04)throw Error(`VO ${clip.file} melebihi slot; perbaiki sebelum render, jangan dipotong diam-diam.`);
+ const duration=audioDuration(path.resolve('public',clip.file));
+ if(duration>clip.durationInFrames/episode.fps+.04)throw Error(`VO ${clip.file} melebihi slot; perbaiki sebelum render, jangan dipotong diam-diam.`);
 }
 if(voFile){
- const metadata=await getVideoMetadata(path.resolve('public',voFile));
- if(metadata.durationInSeconds>episode.durationInFrames/episode.fps+.04)throw Error('VO melebihi durasi episode. Selaraskan cue sebelum render.');
+ const duration=audioDuration(path.resolve('public',voFile));
+ if(duration>episode.durationInFrames/episode.fps+.04)throw Error('VO melebihi durasi episode. Selaraskan cue sebelum render.');
 }
 const props={episode,showCaptions:true,showDraftLabel:mode!=='final',soundDesign:true,voFile,musicFile:pick('music'),voiceClips:clipCount?voiceClips:[]};
 const browserExecutable=process.env.REMOTION_BROWSER_EXECUTABLE||undefined;

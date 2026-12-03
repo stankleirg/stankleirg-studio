@@ -104,3 +104,18 @@ Aset Alya, background, dan cutout logo dibuat melalui Imagegen bawaan berdasarka
 konsep yang disetujui. Logo hanya ditampilkan beserta wordmark bawaannya; tidak ada
 teks brand tambahan. Sound design sementara disintesis lokal, tanpa sampel pihak
 ketiga. Efek senandung belum termasuk; dibahas pada tahap audio final.
+
+## VO pilot terpasang
+
+Episode 001 sekarang memakai 11 clip VO dari audio yang dikirim pengguna.
+Kecepatan bicara asli dipertahankan; potongan berada pada jeda dengan padding.
+Clip terpilih disertakan dalam repo agar render GitHub bisa direproduksi;
+rekaman sumber mentah dan model transkripsi tetap di luar repo.
+Volume efek diturunkan ke 40% saat VO aktif.
+Push dengan clip lengkap menghasilkan preview dan master 1080p dalam artifact.
+Pilihan mode final manual juga tersedia.
+
+`voice-alignment.json` menyimpan batas potongan dari sumber 31,164 detik.
+`scripts/prepare-voice.mjs` membuat ulang clip dari sumber yang sama; batas
+ini khusus rekaman tersebut, bukan pemotong otomatis untuk VO lain.
+`scripts/mix-audio.py` membuat campuran review 40 detik dan laporan level/slot.

@@ -43,6 +43,9 @@ jobs:
       - run: node scripts/render.mjs still "$EPISODE"
       - if: env.RENDER_MODE != 'still'
         run: node scripts/render.mjs "$RENDER_MODE" "$EPISODE"
+      - name: Render voiced master on push
+        if: github.event_name == 'push' && hashFiles(format('public/episodes/{0}/audio/vo-01.wav', env.EPISODE)) != ''
+        run: node scripts/render.mjs final "$EPISODE"
       - uses: actions/upload-artifact@v4
         with:
           name: stankleirg-${{ env.EPISODE }}-${{ env.RENDER_MODE }}

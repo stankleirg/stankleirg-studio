@@ -83,7 +83,7 @@ export const KitchenCall:React.FC<EpisodeProps> = ({episode,showCaptions,showDra
       <div style={{background:'linear-gradient(90deg,transparent,#09181be8 14%,#09181be8 86%,transparent)',padding:'30px 28px',fontSize:t<cues[0].to?49:46,fontWeight:700,lineHeight:1.3,whiteSpace:'pre-line',textShadow:'0 2px 5px #000'}}>{cue.text}</div>
     </div>}
    </AbsoluteFill>
-   {soundDesign&&<Audio src={staticFile(episode.assets.sound)} volume={.65}/>}
+   {soundDesign&&<Audio src={staticFile(episode.assets.sound)} volume={(voFile||voiceClips.length>0)?0.4:0.65}/>}
    {voiceClips.map(clip=><Sequence key={clip.file} from={clip.startFrame} durationInFrames={clip.durationInFrames}><Audio src={staticFile(clip.file)} volume={1}/></Sequence>)}
    {voFile&&<Audio src={staticFile(voFile)} volume={1}/>}
    {musicFile&&<Audio src={staticFile(musicFile)} volume={.12}/>}

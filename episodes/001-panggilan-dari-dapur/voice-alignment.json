@@ -1,0 +1,18 @@
+{
+  "scriptVersion":"1.0",
+  "sourceDurationSeconds":31.164063,
+  "method":"Local Whisper transcription checked against locked script; cuts placed inside detected silence, with speech padding.",
+  "sourceRanges":[
+    {"id":"01","from":0.0,"to":2.86},
+    {"id":"02","from":3.48,"to":6.50},
+    {"id":"03","from":6.86,"to":8.33},
+    {"id":"04","from":8.94,"to":11.57},
+    {"id":"05","from":12.13,"to":15.07},
+    {"id":"06","from":15.62,"to":17.49},
+    {"id":"07","from":17.98,"to":20.82},
+    {"id":"08","from":21.22,"to":23.84},
+    {"id":"09","from":24.49,"to":26.85},
+    {"id":"10","from":27.19,"to":28.19},
+    {"id":"11","from":29.09,"to":30.99}
+  ]
+}
