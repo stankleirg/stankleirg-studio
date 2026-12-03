@@ -17,6 +17,6 @@ if(mode==='still'){
 }else{
  const outputLocation=path.resolve(`outputs/panggilan-dari-dapur-${mode}.mp4`);
  let last=-1;
- await renderMedia({serveUrl,composition,codec:'h264',outputLocation,inputProps:props,browserExecutable,scale:mode==='preview'?.6666666667:1,concurrency:2,crf:20,onProgress:({progress})=>{const p=Math.floor(progress*10)*10;if(p!==last){last=p;console.log(`Render ${p}%`);}}});
+ await renderMedia({serveUrl,composition,codec:'h264',outputLocation,inputProps:props,browserExecutable,scale:mode==='preview'?2/3:1,concurrency:2,crf:20,onProgress:({progress})=>{const p=Math.floor(progress*10)*10;if(p!==last){last=p;console.log(`Render ${p}%`);}}});
  console.log(outputLocation);
 }
