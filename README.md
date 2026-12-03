@@ -134,6 +134,7 @@ npm run render:native -- 002-atap-kontrakan
 ```
 
 Aset background dan sprite Raka dibuat melalui Imagegen bawaan, spesifikasi di
-`episodes/002-atap-kontrakan/asset-prompts.txt`. SFX orisinal disintesis oleh
-`scripts/make-roof-sound.py`. File VO yang dipakai renderer disertakan khusus;
+`episodes/002-atap-kontrakan/asset-prompts.txt`. SFX v2 memakai rekaman langkah dan ketukan CC0 dari Joseph SARDIN / BigSoundBank,
+diolah oleh `scripts/make-roof-sound.py`. Sumber, lisensi, dan rentang potongan
+ada di `episodes/002-atap-kontrakan/sound-sources.json`. File VO yang dipakai renderer disertakan khusus;
 rekaman sumber mentah tetap lokal.
