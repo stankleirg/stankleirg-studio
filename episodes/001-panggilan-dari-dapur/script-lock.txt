@@ -1,0 +1,51 @@
+PANGGILAN DARI DAPUR — NASKAH & TIMING LOCK v1.0
+Dikunci 2026-12-03 WIB | 40 detik | 30 fps
+Cerita dan grid adegan dikunci; VO final masih menunggu rekaman.
+
+01 | 00:00:00.000–00:00:03.700 | NARATOR
+Ibu menelepon. Ibu juga ada di dapur.
+Arahan: Tegas dan penasaran, jangan berteriak.
+
+02 | 00:00:03.700–00:00:07.600 | NARATOR
+Malam itu, Alya mendengar ibu bersenandung di dapur.
+Arahan: Natural, suasana rumah malam.
+
+03 | 00:00:07.600–00:00:10.800 | NARATOR
+Lalu, ponselnya berdering.
+Arahan: Sisakan ruang untuk ringtone.
+
+04 | 00:00:10.800–00:00:14.700 | IBU · TELEPON
+Nak, jemput Ibu di terminal, ya.
+Arahan: Hangat dan wajar.
+
+05 | 00:00:14.700–00:00:18.700 | ALYA
+Lho… bukannya Ibu lagi masak di dapur?
+Arahan: Bingung, belum panik.
+
+06 | 00:00:18.700–00:00:22.100 | NARATOR
+Bunyi sendok itu mendadak berhenti.
+Arahan: Pelankan ujung kalimat.
+
+07 | 00:00:22.100–00:00:26.700 | IBU · TELEPON
+Alya… Ibu belum pulang dari tadi pagi.
+Arahan: Mulai khawatir, tetap jelas.
+
+08 | 00:00:26.700–00:00:30.800 | NARATOR
+Dari dapur, suara yang sama memanggil namanya.
+Arahan: Tegang tanpa berlebihan.
+
+09 | 00:00:30.800–00:00:34.400 | SUARA DARI DAPUR
+Alya… nasinya sudah matang.
+Arahan: Tenang dan datar, bukan suara monster.
+
+10 | 00:00:34.400–00:00:37.500 | IBU · TELEPON
+Jangan jawab dia.
+Arahan: Pelan dan mendesak; sisakan jeda.
+
+11 | 00:00:37.500–00:00:40.000 | NARATOR
+Gagang pintu di belakangnya bergerak.
+Arahan: Singkat dan jelas; maksimal 2,5 detik.
+
+Kalimat penutup dipersingkat agar muat slot 2,5 detik.
+VO pengguna boleh dikirim satu file; editor memecah dan menyelaraskan ke cue.
+Jika satu kalimat terlalu panjang, buat ulang kalimat itu; jangan memotong ucapan.

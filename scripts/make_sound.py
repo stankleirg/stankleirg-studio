@@ -39,7 +39,7 @@ for start in [27.1, 29.5, 34.45]:
 for start in [37.7, 38.2, 38.9]:
     tone(start, .4, 390, .06, 10, 610)
 
-out = Path('public/assets/sound-design.wav')
+out = Path('public/episodes/001-panggilan-dari-dapur/sound-design.wav')
 out.parent.mkdir(parents=True, exist_ok=True)
 with wave.open(str(out), 'wb') as f:
     f.setnchannels(1)

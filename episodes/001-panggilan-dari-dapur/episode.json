@@ -1,0 +1,163 @@
+{
+  "id": "001-panggilan-dari-dapur",
+  "compositionId": "Episode001",
+  "title": "Panggilan dari Dapur",
+  "titleLines": [
+    "PANGGILAN",
+    "DARI DAPUR"
+  ],
+  "template": "kitchen-call",
+  "scriptVersion": "1.0",
+  "lockedOn": "2026-12-03",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 1200,
+  "assets": {
+    "background": "episodes/001-panggilan-dari-dapur/background.png",
+    "character": "characters/alya/sprites.png",
+    "logo": "branding/logo.png",
+    "sound": "episodes/001-panggilan-dari-dapur/sound-design.wav"
+  },
+  "effects": {
+    "shadowStart": 810,
+    "shadowEnd": 930,
+    "doorStart": 1125,
+    "doorEnd": 1182,
+    "flickerStart": 810,
+    "flickerEnd": 846,
+    "fadeStart": 1176,
+    "fadeEnd": 1197
+  },
+  "stillFrames": [
+    60,
+    270,
+    480,
+    720,
+    960,
+    1155
+  ],
+  "cues": [
+    {
+      "id": "01",
+      "startFrame": 0,
+      "endFrame": 111,
+      "voice": "Ibu menelepon. Ibu juga ada di dapur.",
+      "text": "IBU MENELPON.\nIBU JUGA ADA DI DAPUR.",
+      "speaker": "NARATOR",
+      "shot": "wide",
+      "expression": "neutral",
+      "direction": "Tegas dan penasaran, jangan berteriak."
+    },
+    {
+      "id": "02",
+      "startFrame": 111,
+      "endFrame": 228,
+      "voice": "Malam itu, Alya mendengar ibu bersenandung di dapur.",
+      "text": "Malam itu, Alya mendengar\nibu bersenandung di dapur.",
+      "speaker": "NARATOR",
+      "shot": "wide",
+      "expression": "neutral",
+      "direction": "Natural, suasana rumah malam."
+    },
+    {
+      "id": "03",
+      "startFrame": 228,
+      "endFrame": 324,
+      "voice": "Lalu, ponselnya berdering.",
+      "text": "Lalu, ponselnya berdering.",
+      "speaker": "NARATOR",
+      "shot": "phone",
+      "expression": "neutral",
+      "direction": "Sisakan ruang untuk ringtone."
+    },
+    {
+      "id": "04",
+      "startFrame": 324,
+      "endFrame": 441,
+      "voice": "Nak, jemput Ibu di terminal, ya.",
+      "text": "“Nak, jemput Ibu di terminal, ya.”",
+      "speaker": "IBU · TELEPON",
+      "shot": "close",
+      "expression": "neutral",
+      "direction": "Hangat dan wajar."
+    },
+    {
+      "id": "05",
+      "startFrame": 441,
+      "endFrame": 561,
+      "voice": "Lho… bukannya Ibu lagi masak di dapur?",
+      "text": "“Lho… bukannya Ibu\nlagi masak di dapur?”",
+      "speaker": "ALYA",
+      "shot": "close",
+      "expression": "worried",
+      "direction": "Bingung, belum panik."
+    },
+    {
+      "id": "06",
+      "startFrame": 561,
+      "endFrame": 663,
+      "voice": "Bunyi sendok itu mendadak berhenti.",
+      "text": "Bunyi sendok itu\nmendadak berhenti.",
+      "speaker": "NARATOR",
+      "shot": "room",
+      "expression": "worried",
+      "direction": "Pelankan ujung kalimat."
+    },
+    {
+      "id": "07",
+      "startFrame": 663,
+      "endFrame": 801,
+      "voice": "Alya… Ibu belum pulang dari tadi pagi.",
+      "text": "“Alya… Ibu belum pulang\ndari tadi pagi.”",
+      "speaker": "IBU · TELEPON",
+      "shot": "close",
+      "expression": "worried",
+      "direction": "Mulai khawatir, tetap jelas."
+    },
+    {
+      "id": "08",
+      "startFrame": 801,
+      "endFrame": 924,
+      "voice": "Dari dapur, suara yang sama memanggil namanya.",
+      "text": "Dari dapur, suara yang sama\nmemanggil namanya.",
+      "speaker": "NARATOR",
+      "shot": "wide",
+      "expression": "worried",
+      "direction": "Tegang tanpa berlebihan."
+    },
+    {
+      "id": "09",
+      "startFrame": 924,
+      "endFrame": 1032,
+      "voice": "Alya… nasinya sudah matang.",
+      "text": "“Alya… nasinya sudah matang.”",
+      "speaker": "SUARA DARI DAPUR",
+      "shot": "close",
+      "expression": "worried",
+      "direction": "Tenang dan datar, bukan suara monster."
+    },
+    {
+      "id": "10",
+      "startFrame": 1032,
+      "endFrame": 1125,
+      "voice": "Jangan jawab dia.",
+      "text": "“Jangan jawab dia.”",
+      "speaker": "IBU · TELEPON",
+      "shot": "close",
+      "expression": "worried",
+      "direction": "Pelan dan mendesak; sisakan jeda."
+    },
+    {
+      "id": "11",
+      "startFrame": 1125,
+      "endFrame": 1200,
+      "voice": "Gagang pintu di belakangnya bergerak.",
+      "text": "Gagang pintu di belakangnya\nbergerak.",
+      "speaker": "NARATOR",
+      "shot": "door",
+      "expression": "worried",
+      "direction": "Singkat dan jelas; maksimal 2,5 detik."
+    }
+  ]
+}

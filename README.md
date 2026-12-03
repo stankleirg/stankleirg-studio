@@ -1,73 +1,106 @@
-# Stankleirg Studio — Panggilan dari Dapur
+# Stankleirg Studio
 
-Pilot animasi 2D orisinal, vertikal 9:16, 40 detik, 30 fps.
-Desain Alya mengacu pada konsep yang disetujui. Preview memakai pergantian pose,
-kedipan, gerak napas, kamera, bayangan, insert telepon, dan efek suara sementara.
-Ini animasi cutout terbatas; belum memakai rig anggota tubuh atau lip-sync.
+Satu repository untuk produksi animasi 2D multi-episode. Logo dan karakter
+bisa dipakai ulang; cerita, timing, dan aset khusus dipisahkan per episode.
+
+## Isi proyek
+
+```
+episodes/
+  index.json                         # daftar episode dan statusnya
+  001-panggilan-dari-dapur/
+    episode.json                     # sumber tunggal timing, dialog, shot, aset
+    vo-clean.txt                     # teks untuk generator VO
+    script-lock.txt                  # timing 11 segmen, lock v1.0
+    subtitles.srt
+  002-atap-kontrakan/brief.md         # rencana, belum siap render
+  003-kamar-kos-kosong/brief.md        # rencana, belum siap render
+public/
+  branding/                          # logo lengkap transparan, opacity 70% di video
+  characters/alya/                   # sprite dan konsep bersama
+  episodes/001-panggilan-dari-dapur/  # background, sound design khusus
+src/templates/                       # implementasi adegan yang bisa dipakai ulang
+scripts/                             # validasi, ekspor naskah, render
+outputs/                             # hasil lokal; tidak diunggah lewat Git
+```
+
+Episode `ready` berarti adegan siap untuk preview, bukan VO final sudah siap.
+Episode 002 dan 003 masih rencana dan ditolak renderer agar tidak menghasilkan
+video yang salah atau placeholder. Template yang tersedia saat ini kitchen-call;
+cerita dengan lokasi/aksi berbeda perlu template baru atau pengembangan adegan.
+
+## Render di GitHub
+
+Buka **Actions → Render Stankleirg Studio → Run workflow**.
+
+- `episode`: isi `001-panggilan-dari-dapur`; episode baru tersedia setelah siap.
+- `mode`: `preview`, `final`, atau `still`.
+- Download artifact `stankleirg-<episode>-<mode>` setelah run sukses.
+- Push perubahan kode/aset ke main mengetes preview episode 001 otomatis.
+
+Preview: 720 × 1280. Final: 1080 × 1920. Pilot: 40 detik, 30 fps.
+Final ditolak jika VO belum ada; tidak berpura-pura menghasilkan video final.
 
 ## Di Mac
 
 ```sh
 npm ci
+npm run episodes
 npm run studio
+npm run render:preview -- 001-panggilan-dari-dapur
+npm run still -- 001-panggilan-dari-dapur
 ```
 
-Studio menampilkan komposisi `PanggilanDariDapur`. Untuk render:
+Hasil masuk `outputs/001-panggilan-dari-dapur/`, sehingga tidak menimpa episode lain.
+Renderer menggunakan Chrome Headless Shell terpisah dari profil browser pribadi.
+Sesi Codex Mac ini membatasi proses Chromium; alternatif lokal tersedia:
 
 ```sh
-npm run render:preview
+npm run still:native -- 001-panggilan-dari-dapur
+npm run render:native -- 001-panggilan-dari-dapur
 ```
 
-Preview menghasilkan MP4 720 × 1280 di `outputs/`.
-Renderer memakai Chrome Headless Shell khusus, terpisah dari browser/profil
-pribadi. Remotion mengunduhnya saat diperlukan. Rendering pertama memerlukan internet.
+Renderer native menghasilkan preview tanpa VO dan hanya mendukung template
+kitchen-call. Menggunakan FFmpeg bundle Remotion di Mac arm64 atau FFmpeg di PATH
+pada platform lain. Framing/shading bisa sedikit berbeda dari Remotion.
 
-Di sesi Codex ini peluncuran Chromium ditolak sandbox macOS dan permintaan
-eskalasi juga ditolak kebijakan sesi. Preview yang disertakan dibuat lewat
-renderer SVG/raster alternatif: `npm run render:native`. Renderer ini memakai
-aset dan cue yang sama; framing, pintu, serta shading dapat sedikit berbeda
-dari versi Remotion. Tidak memerlukan proses browser. Untuk Linux sediakan
-FFmpeg di PATH; untuk Mac memakai FFmpeg bundel Remotion.
+## Langkah VO untuk pilot
 
-## Menambahkan VO dan musik
+1. Baca `episodes/001-panggilan-dari-dapur/vo-clean.txt`.
+2. Generate satu narator bahasa Indonesia, jelas dan natural, tanpa musik atau
+   efek. Satu suara cukup untuk semua dialog. Sisakan jeda pendek antarparagraf;
+   jangan bacakan nama speaker atau timestamp.
+3. Kirim WAV atau MP3 ke chat. Kisaran pembacaan 30–36 detik hanya target awal;
+   tidak perlu memaksa hasil tepat 40 detik.
+4. Editor memotong audio menjadi 11 segmen, membersihkan jeda, lalu menaruhnya
+   pada slot yang dikunci. Jika segmen terlalu panjang, perbaiki/rekam ulang
+   segmen itu, bukan memotong ucapan otomatis.
+5. Musik dan campuran suara dibahas setelah narasi cocok.
 
-1. Kunci naskah dan timing bersama sebelum generate VO final.
-2. Letakkan VO di `public/vo.wav` atau `public/vo.mp3` (WAV didahulukan).
-3. Opsional: letakkan musik berizin di `public/music.mp3`.
-4. Sesuaikan waktu cue di `src/KitchenCall.tsx` dengan audio sebenarnya.
-5. Jalankan `npm run render:final` untuk MP4 1080 × 1920 tanpa label preview.
+Cerita dan grid 40 detik dikunci v1.0 pada 3 Desember 2026. Kecocokan VO baru bisa
+diverifikasi setelah audio tersedia. Kalimat terakhir disingkat menjadi
+“Gagang pintu di belakangnya bergerak” agar muat slot 2,5 detik.
 
-VO diputar dari awal dan belum otomatis diselaraskan atau dipercepat.
-Durasi komposisi saat ini tetap 40 detik: audio lebih panjang akan terpotong,
-jadi sesuaikan timeline dahulu. Teks dialog adalah draft subtitle/narasi,
-bukan suara yang sudah direkam. Musik latar diatur pada volume 12%; periksa
-campuran akhir memakai headphone dan speaker ponsel.
+Audio siap pakai disimpan di `public/episodes/<id>/audio/vo-01.wav` sampai
+`vo-11.wav` (atau MP3), opsional `music.mp3`. Renderer memeriksa kelengkapan dan
+panjang setiap clip sebelum membuka browser. Track `vo.wav`/`vo.mp3` juga didukung
+untuk audio yang sudah diselaraskan dengan timeline. Clip diutamakan bila lengkap.
+Folder audio diabaikan Git secara default. Untuk render final di GitHub, editor
+harus menyediakan audio berizin pada checkout CI; file lokal yang diabaikan Git
+tidak otomatis tersedia di GitHub. Repository ini public.
 
-## GitHub
+## Menambah episode
 
-Workflow `.github/workflows/render.yml` berjalan saat perubahan kode/aset
-dikirim ke `main`, atau secara manual lewat Actions → Render pilot
-Stankleirg → Run workflow. Hasilnya muncul sebagai artifact MP4 dan frame PNG. Periksa kuota
-Actions akun sebelum merender rutin. File VO/musik diabaikan Git agar tidak
-terunggah tanpa sengaja; workflow awal hanya merender preview tanpa VO.
+1. Buat `episodes/<id>/episode.json` dan brief/naskahnya.
+2. Taruh aset khusus di `public/episodes/<id>/`; referensikan aset bersama bila cocok.
+3. Tambahkan entry ke `episodes/index.json`, status planned sampai adegan siap.
+4. Bila memakai template baru, implementasikan di `src/templates/`, daftarkan pada
+   `src/index.tsx` dan validasi template di `scripts/episodes.mjs`.
+5. Set status ready, jalankan `npm run check` dan render dengan ID episode.
+   Template kitchen-call otomatis mendapat komposisi dari konfigurasi ready.
+6. `npm run script:export -- <id>` membuat teks VO, timing, dan SRT dari JSON yang sama.
 
-## Aset dan file
-
-Revisi branding v3: logo lengkap beserta wordmark bawaannya, background
-transparan, ukuran diperkecil, opacity 70%, tanpa teks brand tambahan.
-Background logo dihapus memakai Imagegen bawaan, sumber tetap disimpan.
-Renderer native menyimpan revisi sebagai `outputs/panggilan-dari-dapur-preview-v3.mp4`.
-
-- `public/assets/kitchen.png`: latar kosong, dibuat dengan Imagegen.
-- `public/assets/alya-sprites.png`: tiga pose Alya, alpha transparan, Imagegen.
-- `public/assets/alya-concept.png`: konsep yang disetujui.
-- `public/assets/sound-design.wav`: efek sementara orisinal hasil sintesis lokal.
-- `src/KitchenCall.tsx`: adegan, cue, tata letak, dan gerakan.
-- `outputs/naskah-pilot.txt`: draft cerita dan catatan VO.
-
-Prompt aset: latar rumah Indonesia 2D teal–amber yang konsisten dengan konsep
-Alya, dapur di kanan tanpa tokoh; sprite sheet transparan berisi tiga pose Alya
-identik (mendengarkan telepon, berkedip, curiga). Model diproduksi melalui tool
-Imagegen bawaan, bukan CLI. Aset raster telah disalin ke proyek ini.
-
-Untuk episode berikutnya, buat komposisi terpisah; jangan menimpa episode ini.
+Aset Alya, background, dan cutout logo dibuat melalui Imagegen bawaan berdasarkan
+konsep yang disetujui. Logo hanya ditampilkan beserta wordmark bawaannya; tidak ada
+teks brand tambahan. Sound design sementara disintesis lokal, tanpa sampel pihak
+ketiga. Efek senandung belum termasuk; dibahas pada tahap audio final.

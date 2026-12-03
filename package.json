@@ -1,16 +1,18 @@
 {
-  "name": "stankleirg-studio-pilot",
+  "name": "stankleirg-studio",
   "version": "0.1.0",
   "private": true,
-  "description": "Animasi 2D orisinal Stankleirg Studio — Panggilan dari Dapur",
+  "description": "Produksi animasi 2D multi-episode Stankleirg Studio",
   "scripts": {
-    "studio": "remotion studio src/index.tsx",
-    "check": "tsc --noEmit",
+    "studio": "node scripts/sync-episodes.mjs && remotion studio src/index.tsx",
+    "check": "node scripts/sync-episodes.mjs && tsc --noEmit",
     "render:preview": "node scripts/render.mjs preview",
     "render:final": "node scripts/render.mjs final",
     "still": "node scripts/render.mjs still",
     "render:native": "node scripts/render-native.mjs",
-    "still:native": "node scripts/render-native.mjs --stills"
+    "still:native": "node scripts/render-native.mjs --stills",
+    "episodes": "node scripts/episodes.mjs",
+    "script:export": "node scripts/export-script.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",

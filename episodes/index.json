@@ -1,0 +1,20 @@
+[
+  {
+    "id": "001-panggilan-dari-dapur",
+    "title": "Panggilan dari Dapur",
+    "status": "ready",
+    "template": "kitchen-call"
+  },
+  {
+    "id": "002-atap-kontrakan",
+    "title": "Siapa yang Berjalan di Atap Kontrakan?",
+    "status": "planned",
+    "template": null
+  },
+  {
+    "id": "003-kamar-kos-kosong",
+    "title": "Ketukan dari Kamar Kos yang Sudah Dikosongkan",
+    "status": "planned",
+    "template": null
+  }
+]

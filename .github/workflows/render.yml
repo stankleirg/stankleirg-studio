@@ -1,12 +1,25 @@
-name: Render pilot Stankleirg
+name: Render Stankleirg Studio
 on:
   workflow_dispatch:
+    inputs:
+      episode:
+        description: 'ID episode ready (lihat episodes/index.json)'
+        required: true
+        default: '001-panggilan-dari-dapur'
+        type: string
+      mode:
+        description: 'Preview 720p, final 1080p (perlu VO), atau frame gambar'
+        required: true
+        default: preview
+        type: choice
+        options: [preview, final, still]
   push:
     branches: [main]
     paths:
       - 'src/**'
-      - 'public/assets/**'
-      - 'scripts/render.mjs'
+      - 'episodes/**'
+      - 'public/**'
+      - 'scripts/**'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/render.yml'
@@ -16,6 +29,9 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      EPISODE: ${{ inputs.episode || '001-panggilan-dari-dapur' }}
+      RENDER_MODE: ${{ inputs.mode || 'preview' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,13 +40,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      - run: npm run still
-      - run: npm run render:preview
+      - run: node scripts/render.mjs still "$EPISODE"
+      - if: env.RENDER_MODE != 'still'
+        run: node scripts/render.mjs "$RENDER_MODE" "$EPISODE"
       - uses: actions/upload-artifact@v4
         with:
-          name: panggilan-dari-dapur-preview
-          path: |
-            outputs/panggilan-dari-dapur-preview.mp4
-            outputs/frame-*.png
+          name: stankleirg-${{ env.EPISODE }}-${{ env.RENDER_MODE }}
+          path: outputs/${{ env.EPISODE }}/
           if-no-files-found: error
           retention-days: 7

@@ -1,10 +1,15 @@
 import React from 'react';
 import {Composition, registerRoot} from 'remotion';
-import {KitchenCall} from './KitchenCall';
+import registry from '../episodes/index.json';
+import generated from './episodes.generated.json';
+import {KitchenCall} from './templates/KitchenCall';
+import type {Episode} from './types';
 
-const Root: React.FC = () => <Composition
-  id="PanggilanDariDapur" component={KitchenCall} durationInFrames={1200}
-  fps={30} width={1080} height={1920}
-  defaultProps={{showCaptions:true, showDraftLabel:true, soundDesign:true, voFile:null, musicFile:null}}
-/>;
+// Planned entries are not registered until their scene template is implemented.
+const episodes:Episode[]=generated;
+const Root:React.FC=()=> <>{episodes.filter(e=>registry.some(r=>r.id===e.id&&r.status==='ready')).map(episode=><Composition
+ key={episode.id} id={episode.compositionId} component={KitchenCall}
+ durationInFrames={episode.durationInFrames} fps={episode.fps} width={episode.width} height={episode.height}
+ defaultProps={{episode,showCaptions:true,showDraftLabel:true,soundDesign:true,voFile:null,musicFile:null,voiceClips:[]}}
+/>)}</>;
 registerRoot(Root);

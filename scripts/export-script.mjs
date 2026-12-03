@@ -1,0 +1,11 @@
+import {writeFileSync,mkdirSync} from 'node:fs';
+import {loadEpisode} from './episodes.mjs';
+const ep=loadEpisode(process.argv[2]);
+const dir=`episodes/${ep.id}`;
+const time=f=>{const ms=Math.round(f/ep.fps*1000);return `${String(Math.floor(ms/3600000)).padStart(2,'0')}:${String(Math.floor(ms/60000)%60).padStart(2,'0')}:${String(Math.floor(ms/1000)%60).padStart(2,'0')}.${String(ms%1000).padStart(3,'0')}`;};
+const clean=ep.cues.map(c=>c.voice).join('\n\n')+'\n';
+const lock=`${ep.title.toUpperCase()} — NASKAH & TIMING LOCK v${ep.scriptVersion}\nDikunci ${ep.lockedOn} WIB | ${ep.durationInFrames/ep.fps} detik | ${ep.fps} fps\nCerita dan grid adegan dikunci; VO final masih menunggu rekaman.\n\n`+ep.cues.map(c=>`${c.id} | ${time(c.startFrame)}–${time(c.endFrame)} | ${c.speaker}\n${c.voice}\nArahan: ${c.direction}`).join('\n\n')+'\n\nKalimat penutup dipersingkat agar muat slot 2,5 detik.\nVO pengguna boleh dikirim satu file; editor memecah dan menyelaraskan ke cue.\nJika satu kalimat terlalu panjang, buat ulang kalimat itu; jangan memotong ucapan.\n';
+writeFileSync(`${dir}/vo-clean.txt`,clean);writeFileSync(`${dir}/script-lock.txt`,lock);
+writeFileSync(`${dir}/subtitles.srt`,ep.cues.map((c,i)=>`${i+1}\n${time(c.startFrame).replace('.',',')} --> ${time(c.endFrame).replace('.',',')}\n${c.text.replace(/[“”]/g,'')}`).join('\n\n')+'\n');
+mkdirSync('outputs',{recursive:true});writeFileSync(`outputs/${ep.id}-VO.txt`,clean);writeFileSync(`outputs/${ep.id}-timing.txt`,lock);writeFileSync(`outputs/${ep.id}.srt`,ep.cues.map((c,i)=>`${i+1}\n${time(c.startFrame).replace('.',',')} --> ${time(c.endFrame).replace('.',',')}\n${c.text}`).join('\n\n')+'\n');
+console.log(`Naskah VO dan timing diekspor: ${ep.id}`);
